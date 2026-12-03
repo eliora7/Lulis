@@ -23,7 +23,7 @@ return <section><h2>המפה שלנו</h2>
 <div className="row chips"><span>{places.length?'המקומות שלנו:':'לחצו על המפה כדי להוסיף את המקום הראשון'}</span>
 {places.map(x=><button key={x.id} className="chip" onClick={()=>go(x)}>♥ {x.name}</button>)}
 {places.length>1&&<button className="lnk" onClick={()=>setRoute(!route)}>{route?'הסתרת מסלול':'הצגת מסלול'}</button>}</div>
-{draft&&<div className="overlay"><div className="panel modal"><h3>{places.some(x=>x.id===draft.id)?'עריכת מקום':'מקום חדש'}</h3>
+{draft&&<div className="overlay" onClick={()=>setDraft(null)}><div className="panel modal" onClick={e=>e.stopPropagation()}><h3>{places.some(x=>x.id===draft.id)?'עריכת מקום':'מקום חדש'}</h3>
 <input placeholder="שם המקום" value={draft.name} autoFocus onChange={e=>setDraft({...draft,name:e.target.value})}/>
 <input type="date" value={draft.date} onChange={e=>setDraft({...draft,date:e.target.value})}/>
 <textarea rows="3" placeholder="מה קרה שם? (לא חובה)" value={draft.story} onChange={e=>setDraft({...draft,story:e.target.value})}/>
